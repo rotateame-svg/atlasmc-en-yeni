@@ -1,0 +1,90 @@
+name: AtlasSMP
+version: '${project.version}'
+main: com.atlasmc.smp.AtlasSMP
+api-version: '1.21'
+softdepend: [Essentials]
+author: Atlas
+description: Atlas MC SMP - ah, order, afk, ekonomi, teleport
+
+commands:
+  ah:
+    description: Açık artırma
+    usage: /ah [sell <fiyat>]
+    aliases: [auction, auctionhouse]
+  order:
+    description: Alım siparişleri
+    usage: /order [create <eşya> <miktar> <adet-fiyatı>|mine]
+    aliases: [orders]
+  afk:
+    description: AFK bölgesine git / dön
+    usage: /afk [set]
+  kristal:
+    description: Kristal bakiyesi / gönder
+    usage: /kristal [oyuncu|ver <oyuncu> <miktar>]
+    aliases: [crystal, crystals, kristaller]
+  kristalmarket:
+    description: Kristal market
+    usage: /kristalmarket
+    aliases: [crystalmarket, kmarket, shardshop]
+  balance:
+    description: Bakiye
+    usage: /balance [oyuncu]
+    aliases: [bal, money]
+  pay:
+    description: Para gönder
+    usage: /pay <oyuncu> <miktar>
+  baltop:
+    description: En zenginler
+    usage: /baltop
+    aliases: [balancetop]
+  spawn:
+    description: Spawn'a git
+    usage: /spawn
+  setspawn:
+    description: Spawn'ı ayarla
+    usage: /setspawn
+    permission: atlas.admin
+  rtp:
+    description: Rastgele ışınlan
+    usage: /rtp
+    aliases: [randomtp, wild]
+  tpa:
+    description: Işınlanma isteği gönder
+    usage: /tpa <oyuncu>
+  tpaccept:
+    description: İsteği kabul et
+    usage: /tpaccept
+    aliases: [tpyes]
+  tpdeny:
+    description: İsteği reddet
+    usage: /tpdeny
+    aliases: [tpno]
+  home:
+    description: Eve git
+    usage: /home [isim]
+  sethome:
+    description: Ev ayarla
+    usage: /sethome [isim]
+  delhome:
+    description: Ev sil
+    usage: /delhome <isim>
+
+permissions:
+  atlas.admin:
+    description: Yönetici komutları
+    default: op
+  atlas.bypass.warmup:
+    description: Işınlanma bekleme süresini atla
+    default: op
+  atlas.bypass.cooldown:
+    description: /rtp bekleme süresini atla
+    default: op
+  atlas.bypass.limit:
+    description: İlan limitini atla
+    default: op
+  atlas.afk.exempt:
+    description: Essentials otomatik AFK'da AFK bölgesine gönderilmez
+    default: false
+  atlas.homes.unlimited:
+    description: Sınırsız ev
+    default: op

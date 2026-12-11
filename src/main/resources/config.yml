@@ -1,0 +1,179 @@
+economy:
+  starting-balance: 1000
+  baltop-size: 10
+
+teleport:
+  warmup-seconds: 3
+  tpa-expire-seconds: 60
+  max-homes: 3
+
+rtp:
+  world: world
+  min-radius: 500
+  max-radius: 5000
+  cooldown-seconds: 30
+  max-attempts: 15
+
+auction:
+  max-listings: 10
+  expire-hours: 48
+  tax-percent: 5
+  min-price: 1
+  max-price: 1000000000000
+
+orders:
+  max-orders: 5
+  min-price-per-item: 0.01
+  max-amount: 10000
+
+afk:
+  reward-minutes: 5
+  reward-amount: 500     # para ödülü (0 = kapalı)
+  reward-crystals: 1     # kristal ödülü (0 = kapalı)
+  # EssentialsX: oyuncu boşta kalıp Essentials tarafından AFK yapılınca otomatik AFK bölgesine gönder
+  # (AFK çiftliği kullanan oyuncuları etkiler, bu yüzden varsayılan kapalı)
+  essentials-auto-send: false
+  # /afk komutunu Essentials yerine bu plugin yönetsin (Essentials'ınki /eafk olarak kalır)
+  override-essentials-command: true
+  world:
+    enabled: true        # boş AFK dünyası oluştur
+    name: afk
+    build-arena: true    # dünya boşsa arenayı otomatik kur; false yaparsan kendi yapını kullanırsın
+
+crystal:
+  market:
+    title: "<dark_gray>Kristal Market"
+    rows: 5              # 1-6, slotlar 0'dan (rows*9)-1'e
+    # Her ürün: material (ikon), name, lore, price (kristal), slot
+    # Ödül tipleri (birlikte kullanılabilir):
+    #   give-amount: N      -> material'den N adet verir
+    #   money: X            -> X para verir
+    #   commands: [...]     -> konsoldan çalışır, {player} oyuncu adıdır
+    items:
+      elmas:
+        slot: 10
+        material: DIAMOND
+        name: "<aqua>16 Elmas"
+        price: 25
+        give-amount: 16
+      netherit:
+        slot: 11
+        material: NETHERITE_INGOT
+        name: "<dark_purple>Netherit Külçesi"
+        price: 150
+        give-amount: 1
+      altin-elma:
+        slot: 12
+        material: ENCHANTED_GOLDEN_APPLE
+        name: "<gold>Büyülü Altın Elma"
+        price: 60
+        give-amount: 1
+      totem:
+        slot: 13
+        material: TOTEM_OF_UNDYING
+        name: "<yellow>Ölümsüzlük Totemi"
+        price: 40
+        give-amount: 1
+      para-100k:
+        slot: 15
+        material: GOLD_INGOT
+        name: "<gold>$100K"
+        lore:
+          - "<gray>Kristali paraya çevir"
+        price: 20
+        money: 100000
+      para-1m:
+        slot: 16
+        material: GOLD_BLOCK
+        name: "<gold>$1M"
+        lore:
+          - "<gray>Kristali paraya çevir"
+        price: 180
+        money: 1000000
+
+messages:
+  prefix: "<dark_gray>[<aqua><bold>Atlas</bold></aqua>]</dark_gray> "
+  no-permission: "<red>Bunun için yetkin yok."
+  players-only: "<red>Bu komutu sadece oyuncular kullanabilir."
+  player-not-found: "<red>Oyuncu bulunamadı."
+  invalid-amount: "<red>Geçersiz miktar. Örnek: 1500, 2.5k, 1m"
+  invalid-number: "<red>Geçersiz sayı."
+  invalid-item: "<red>Geçersiz eşya: {item}"
+  inventory-full: "<red>Envanterinde yeterli yer yok."
+  not-enough-money: "<red>Yeterli paran yok. Gereken: <white>{amount}"
+
+  balance-self: "<gray>Bakiyen: <green>{amount}"
+  balance-other: "<gray>{player} bakiyesi: <green>{amount}"
+  pay-usage: "<gray>Kullanım: <white>/pay [oyuncu] [miktar]"
+  pay-self: "<red>Kendine para gönderemezsin."
+  pay-sent: "<gray>{player} oyuncusuna <green>{amount}</green> gönderdin."
+  pay-received: "<gray>{player} sana <green>{amount}</green> gönderdi."
+  baltop-header: "<aqua><bold>En Zenginler</bold>"
+  baltop-line: "<gray>{rank}. <white>{player} <dark_gray>- <green>{amount}"
+
+  tp-warmup: "<gray>{seconds} saniye içinde ışınlanacaksın, <red>kıpırdama!"
+  tp-cancelled: "<red>Hareket ettiğin için ışınlanma iptal edildi."
+  spawn-set: "<green>Spawn ayarlandı."
+  rtp-searching: "<gray>Güvenli bir yer aranıyor..."
+  rtp-failed: "<red>Güvenli bir yer bulunamadı, tekrar dene."
+  rtp-cooldown: "<red>/rtp için {seconds} saniye beklemelisin."
+  rtp-world-missing: "<red>RTP dünyası bulunamadı veya geçersiz (config.yml)."
+  tpa-usage: "<gray>Kullanım: <white>/tpa [oyuncu]"
+  tpa-self: "<red>Kendine istek gönderemezsin."
+  tpa-sent: "<gray>{player} oyuncusuna ışınlanma isteği gönderdin."
+  tpa-received: "<white>{player} <gray>sana ışınlanmak istiyor. <green>/tpaccept</green> <gray>veya</gray> <red>/tpdeny"
+  tpa-none: "<red>Bekleyen ışınlanma isteği yok."
+  tpa-accepted: "<green>İstek kabul edildi."
+  tpa-denied: "<gray>İstek reddedildi."
+  tpa-denied-notify: "<red>{player} isteğini reddetti."
+  home-invalid-name: "<red>Ev adı 1-16 karakter olmalı (harf, rakam, _ veya -)."
+  home-set: "<green>'{name}' evi ayarlandı."
+  home-deleted: "<green>'{name}' evi silindi."
+  home-missing: "<red>'{name}' adında bir evin yok."
+  home-limit: "<red>En fazla {max} ev ayarlayabilirsin."
+  home-list: "<gray>Evlerin: <white>{homes}"
+  home-none: "<red>Hiç evin yok. <gray>/sethome [isim]"
+
+  ah-usage: "<gray>Kullanım: <white>/ah</white> veya <white>/ah sell [fiyat]"
+  ah-no-item: "<red>Elinde satacak bir eşya yok."
+  ah-listed: "<white>{item} <gray>eşyası <green>{price}</green> fiyatıyla satışa çıkarıldı."
+  ah-limit: "<red>En fazla {max} ilan verebilirsin."
+  ah-price-range: "<red>Fiyat {min} ile {max} arasında olmalı."
+  ah-gone: "<red>Bu ilan artık mevcut değil."
+  ah-own: "<red>Kendi ilanını satın alamazsın."
+  ah-bought: "<white>{item} <gray>eşyasını <green>{price}</green> karşılığında satın aldın."
+  ah-sold: "<white>{player} <gray>ilanını satın aldı: <white>{item}</white>. Kazanç: <green>{amount}"
+  ah-cancelled: "<gray>İlan kaldırıldı, eşya envanterine eklendi."
+
+  order-usage: "<gray>Kullanım: <white>/order</white>, <white>/order create [eşya] [miktar] [adet-fiyatı]</white>, <white>/order mine"
+  order-created: "<green>Sipariş oluşturuldu: <white>{amount}x {item} <gray>(adet {price}, toplam {total})"
+  order-limit: "<red>En fazla {max} siparişin olabilir."
+  order-price-low: "<red>Adet fiyatı en az {min} olmalı."
+  order-amount-range: "<red>Miktar 1 ile {max} arasında olmalı."
+  order-fulfilled-self: "<gray>{amount}x {item} teslim ettin ve <green>{money}</green> kazandın."
+  order-fulfilled-owner: "<white>{player} <gray>siparişine <white>{amount}x {item}</white> teslim etti. <yellow>/order mine</yellow> ile teslim al."
+  order-nothing: "<red>Envanterinde bu siparişe uygun (düz, isimsiz) eşya yok."
+  order-own: "<red>Kendi siparişine teslimat yapamazsın."
+  order-collected: "<green>{amount}x {item} teslim alındı."
+  order-collect-none: "<red>Teslim alınacak eşya yok."
+  order-cancelled: "<gray>Sipariş iptal edildi, <green>{amount}</green> iade edildi."
+  order-complete: "<gray>Bu sipariş tamamlandı. Eşyaları sol tıkla ile teslim al."
+  order-gone: "<red>Bu sipariş artık mevcut değil."
+
+  afk-not-set: "<red>AFK bölgesi ayarlanmamış. <gray>(Yetkili: /afk set)"
+  afk-set: "<green>AFK bölgesi ayarlandı."
+  afk-enter: "<gray>AFK bölgesine gidiyorsun. Çıkmak için tekrar <white>/afk</white> yaz."
+  afk-leave: "<gray>AFK bölgesinden ayrılıyorsun."
+  afk-reward: "<gray>AFK ödülü: <green>{amount}"
+  afk-reward-crystal: "<gray>AFK ödülü: <light_purple>{amount} kristal"
+
+  crystal-self: "<gray>Kristalin: <light_purple>{amount}"
+  crystal-other: "<gray>{player} kristali: <light_purple>{amount}"
+  crystal-usage: "<gray>Kullanım: <white>/kristal [oyuncu]</white>, <white>/kristal ver [oyuncu] [miktar]"
+  crystal-invalid: "<red>Geçersiz kristal miktarı (tam sayı olmalı)."
+  crystal-sent: "<gray>{player} oyuncusuna <light_purple>{amount} kristal</light_purple> gönderdin."
+  crystal-received: "<gray>{player} sana <light_purple>{amount} kristal</light_purple> gönderdi."
+  crystal-admin-done: "<green>{player} yeni kristal bakiyesi: <light_purple>{amount}"
+  not-enough-crystals: "<red>Yeterli kristalin yok. Gereken: <light_purple>{amount}"
+  market-empty: "<red>Kristal market şu an boş."
+  market-bought: "<white>{item}</white> <gray>satın aldın. <light_purple>-{price} kristal"
