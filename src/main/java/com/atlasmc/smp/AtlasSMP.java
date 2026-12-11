@@ -57,6 +57,10 @@ public final class AtlasSMP extends JavaPlugin {
             getLogger().info("Essentials bulundu, AFK entegrasyonu aktif.");
         }
 
+        if (getServer().getPluginManager().getPlugin("PlaceholderAPI") != null) {
+            hookPlaceholderApi(crystals, economy);
+        }
+
         getServer().getPluginManager().registerEvents(economy, this);
         getServer().getPluginManager().registerEvents(auctionHouse, this);
         getServer().getPluginManager().registerEvents(orderMenu, this);
@@ -79,6 +83,11 @@ public final class AtlasSMP extends JavaPlugin {
         DataFile f = new DataFile(this, name);
         files.add(f);
         return f;
+    }
+
+    private void hookPlaceholderApi(CrystalManager crystals, EconomyManager economy) {
+        new AtlasExpansion(this, crystals, economy).register();
+        getLogger().info("PlaceholderAPI bulundu: %atlas_crystals% ve diğer placeholder'lar aktif.");
     }
 
     private void flushAll() {

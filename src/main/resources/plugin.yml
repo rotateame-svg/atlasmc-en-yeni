@@ -2,7 +2,7 @@ name: AtlasSMP
 version: '${project.version}'
 main: com.atlasmc.smp.AtlasSMP
 api-version: '1.21'
-softdepend: [Essentials]
+softdepend: [Essentials, PlaceholderAPI]
 author: Atlas
 description: Atlas MC SMP - ah, order, afk, ekonomi, teleport
 
